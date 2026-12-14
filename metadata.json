@@ -1,0 +1,6 @@
+{
+  "name": "Simon Wallet",
+  "description": "Arabic rewards wallet app for earning points from tasks, watching ads, and redeeming rewards",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
