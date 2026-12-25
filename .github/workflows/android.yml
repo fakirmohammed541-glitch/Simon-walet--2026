@@ -1,5 +1,4 @@
-
-name: Build Android App Bundle
+name: Build Simon Wallet Test APK
 
 on:
   push:
@@ -9,7 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,18 +26,17 @@ jobs:
           packages: platform-tools
 
       - name: Install Android SDK packages
-        run: |
-          sdkmanager --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+        run: sdkmanager --install "platforms;android-36" "build-tools;36.0.0"
 
       - name: Grant execute permission
         run: chmod +x gradlew
 
-      - name: Build Release AAB
-        run: ./gradlew bundleRelease --stacktrace
+      - name: Build test APK
+        run: ./gradlew assembleDebug --stacktrace
 
-      - name: Upload AAB Artifact
+      - name: Upload test APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-release-aab
-          path: app/build/outputs/bundle/release/*.aab
+          name: simon-green-quest-test-apk
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
